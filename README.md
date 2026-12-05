@@ -18,7 +18,7 @@ RAMISA Shadow is a personal safety concept for Bangladesh. Its safety tools incl
 2. Open **AI Threat Guard** and choose **Simulate distress sound**. Open **Review SOS** or dismiss the prompt.
 3. In **Chat**, choose **Get me home** and start the sample plan. In **Plans**, preview a missed check-in to inspect the welfare draft and stop the scenario.
 4. In **Tools → Everyday → Ride Safety**, choose **View offline map** to open the bundled sample campus map.
-5. In **Manual tools**, enter a sample landmark and tap **Send SMS** to preview the action. To try the offline interface, keep the page open and switch the browser to offline mode.
+5. In **Manual tools**, enter a sample landmark to preview an SMS draft. **Send SMS** is a disabled app control. To try the offline interface, keep the page open and switch the browser to offline mode.
 
 To run locally, download or clone this repository and serve its root with any static file server. For example, run `python -m http.server 8000` and open `http://localhost:8000/`. No installation, environment variables or credentials are required. The prototype UI is in English. Bangla localization is planned.
 
@@ -26,6 +26,7 @@ To run locally, download or clone this repository and serve its root with any st
 
 - Static HTML, CSS and vanilla JavaScript. The prototype uses simulated shake and sound events, sample contacts, scripted responses and simulated check-ins. The browser may store display preferences locally.
 - The offline map is a bundled illustration. Manual tools prepare preview text locally and let you copy numbers and welfare drafts. Calls, SMS dispatch, live location, microphone access, accounts, backend services, databases, external APIs and AI inference are outside the prototype. Use fictional inputs while evaluating.
+- Individual tool sheets keep app-only setup and manual options disabled. Their details describe the intended app behavior.
 - The deployed page can continue its demo interactions if connectivity drops after loading. The local static files also run without internet access.
 - This repository contains the December 5 Shadow frontend handoff and its Round 1 adaptations. RAMISA is also the name of a separate earlier Android safety project. Its source, APK, service integrations and Git history are excluded from this entry.
 
