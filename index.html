@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Try RAMISA Shadow, a personal safety planning prototype for Aethermind 2026.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="theme-color" content="#eaf4ee">
+  <title>RAMISA Shadow | Aethermind 2026</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="assets/shadow.css">
+  <link rel="stylesheet" href="assets/submission.css">
+  <script defer src="assets/lucide-1.17.0.js"></script>
+  <script defer src="assets/shadow.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="./" aria-label="RAMISA Shadow home">RAMISA <span>SHADOW</span></a>
+    <span class="event">Aethermind 2026 · Round 1</span>
+  </header>
+
+  <div class="prototype-layout">
+    <section class="intro" aria-labelledby="prototype-title">
+      <p class="eyebrow">Personal safety · Bangladesh</p>
+      <h1 id="prototype-title">A safety plan you control.</h1>
+      <p class="summary">Shadow shows how someone could plan a safer journey, check in privately, and decide when to ask a trusted person for help.</p>
+      <p class="preview-note" id="prototype-status">Interactive prototype using sample data. Calls, messages, location and AI responses are simulated or unavailable.</p>
+      <section class="walkthrough" aria-labelledby="walkthrough-title">
+        <h2 id="walkthrough-title">Try the prototype</h2>
+        <ol>
+          <li>Open <strong>Chat</strong> and select <strong>Get me home</strong>.</li>
+          <li>Review and start the plan. In <strong>Plans</strong>, preview a missed check-in to see the welfare message.</li>
+          <li>Open <strong>Manual tools</strong> to add a landmark and copy a sample help message.</li>
+        </ol>
+      </section>
+      <a class="launch" href="#prototype">Open Shadow <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="preview" id="prototype" aria-label="Interactive Shadow prototype" aria-describedby="prototype-status" tabindex="-1">
+<div id="shadow-ui" class="sd-stage">
+  <div class="sd-phone" data-theme="light" role="group" aria-label="Shadow safety agent — Android interface">
+    <div class="sd-status" aria-hidden="true"><span>9:41</span><span class="sd-island"></span><span class="sd-status-icons"><i data-lucide="signal"></i><i data-lucide="wifi"></i><i data-lucide="battery-full"></i></span></div>
+    <header class="sd-topbar"></header>
+    <div class="sd-body" id="sd-body" role="region" aria-label="Shadow screen"></div>
+    <nav class="sd-nav" aria-label="Main navigation"></nav>
+    <div class="sd-overlay" hidden></div>
+    <div class="sd-toast" role="status" aria-live="polite"></div>
+  </div>
+  <p class="sd-caption">Prototype · sample data only</p>
+</div>
+    </section>
+  </div>
+  <noscript><p>Enable JavaScript to try the interactive prototype.</p></noscript>
+</body>
+</html>
