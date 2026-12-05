@@ -4,27 +4,33 @@ DU_deadpoets · Aethermind 2026 Round 1
 
 [Open the interactive prototype](https://nabilxhasan.github.io/ramisa-shadow-aethermind/)
 
-RAMISA Shadow is a personal safety planning concept for Bangladesh. The Aethermind 2026 Round 1 prototype shows how a person could review a journey plan, check in privately, and decide whether to prepare a welfare message for someone they trust. The planned Medical and Healthcare application is access to crisis care, aligned with SDG target 5.2.
+RAMISA Shadow is a personal safety concept for Bangladesh. The proposed Shadow interface brings journey plans and private check-ins alongside RAMISA’s existing Shake-to-SOS, AI Threat Guard, and manual emergency tools. The planned Medical and Healthcare application is access to crisis care, aligned with SDG target 5.2.
+
+## Core protection
+
+- **Shake-to-SOS** can attempt an emergency SMS to configured trusted contacts in the Android app after three deliberate shakes. The Android feature requires opt-in, SMS permission and cellular service. Location is included when available.
+- **AI Threat Guard** uses YAMNet on Android to flag possible distress sounds during an opted-in session. Confirmation opens SOS review, where sending is a separate action.
+- **Shadow** adds a reviewable journey plan, a private check-in, and a welfare-message preview. The browser uses scripted examples to illustrate possible timing or route anomalies. Broader routine detection is proposed.
 
 ## Try it
 
-1. In **Chat**, choose **Get me home** or type “take me home safely”.
-2. Open the plan, review its options and choose **Start plan**.
-3. Open **Plans** and preview a check-in for the active plan. Preview a missed reply, then review the sample welfare message or end the scenario with **I’m safe — stop**.
+1. From **Shadow**, open **Shake-to-SOS** and choose **Simulate three shakes** to see the sample SMS attempt.
+2. Open **AI Threat Guard** and choose **Simulate distress sound**. Open **Review SOS** or dismiss the prompt.
+3. In **Chat**, choose **Get me home** and start the sample plan. In **Plans**, preview a missed check-in to inspect the welfare draft and stop the scenario.
 4. Try **Manual tools** to enter a sample landmark and copy a prepared message. To see the offline interface, keep the page open and switch the browser to offline mode.
 
 To run locally, download or clone this repository and serve its root with any static file server. For example, run `python -m http.server 8000` and open `http://localhost:8000/`. No installation, environment variables or credentials are required. The prototype UI is in English. Bangla localization is planned.
 
 ## Round 1 scope
 
-- Static HTML, CSS and vanilla JavaScript. The frontend interaction state uses sample contacts, scripted chat responses, a sample transcript and simulated check-ins. The browser may store display preferences locally.
+- Static HTML, CSS and vanilla JavaScript. The prototype uses simulated shake and sound events, sample contacts, scripted responses and simulated check-ins. The browser may store display preferences locally.
 - The manual flow builds copyable text locally. Calls, messaging, location, microphone access, accounts, backend services, databases, external APIs and AI inference are outside the prototype. Use fictional inputs while evaluating.
 - The deployed page can continue its demo interactions if connectivity drops after loading. The local static files also run without internet access.
 - This repository contains the December 5 Shadow frontend handoff and its Round 1 adaptations. RAMISA is also the name of a separate earlier Android safety project. Its source, APK, service integrations and Git history are excluded from this entry.
 
 ## Proposed next round
 
-If shortlisted, build a narrow Bangla/English intent-to-plan flow, an on-device check-in timer, a user-reviewed trusted-contact handoff and a verified crisis-care referral directory. Test failed delivery, cancellation, offline fallback and the time it takes to reach a useful action. The intended pilot keeps core safety tools free and tests whether campuses and NGO partners would fund rollout and training.
+If shortlisted, build a narrow Bangla/English intent-to-plan flow, an on-device check-in timer, a user-reviewed trusted-contact handoff and a verified crisis-care referral directory. Test cancellation, offline fallback and the time it takes to reach a useful action. The intended pilot keeps core safety tools free and tests whether campuses and NGO partners would fund rollout and training.
 
 ## Tools and disclosure
 
