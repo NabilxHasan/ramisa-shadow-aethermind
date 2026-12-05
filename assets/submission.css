@@ -92,6 +92,9 @@ body { margin: 0; }
 .preview #shadow-ui { padding: 16px 8px 12px; }
 .preview #shadow-ui .sd-phone { height: clamp(642px, calc(100svh - 145px), 812px); min-height: 642px; }
 .preview #shadow-ui .sd-overlay:not([hidden]) ~ .sd-toast { top: 97px; bottom: auto; }
+.preview #shadow-ui .sd-map-figure { margin: 0 0 10px; }
+.preview #shadow-ui .sd-map-art { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; }
+.preview #shadow-ui .sd-map-figure figcaption { margin-top: 6px; color: var(--muted); font-size: 12px; }
 a:focus-visible, .preview:focus-visible { outline: 3px solid #286e54; outline-offset: 4px; }
 
 @media (max-width: 790px) {

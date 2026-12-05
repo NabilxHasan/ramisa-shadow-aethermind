@@ -5,6 +5,7 @@
   const body = root.querySelector('#sd-body');
   const nav = root.querySelector('.sd-nav');
   const overlay = root.querySelector('.sd-overlay');
+  const offlineMapArt = document.getElementById('offline-map-art');
   const toastEl = root.querySelector('.sd-toast');
 
   const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
@@ -13,7 +14,7 @@
 
   const TOOLS = [
     { id: 'manual-numbers', name: 'Emergency numbers', icon: 'phone-call', cat: 'Manual', detail: 'Quick access to 999, 109 and 1098 with copyable numbers.', offline: 'Works without internet.', manual: 'Copy a number, then dial it from your phone.' },
-    { id: 'manual-message', name: 'Message my circle', icon: 'message-circle', cat: 'Manual', detail: 'Builds a short help or welfare message you can paste into SMS.', offline: 'Works without internet.', manual: 'Copy the message, then paste it into your SMS app.' },
+    { id: 'manual-message', name: 'Message my circle', icon: 'message-circle', cat: 'Manual', detail: 'Prepares a help message or welfare check for a trusted contact.', offline: 'The preview works without internet.', manual: 'Preview an SMS or copy a welfare check.' },
     { id: 'manual-place', name: 'Where I am', icon: 'map-pin', cat: 'Manual', detail: 'Save a written location for messages when GPS is unavailable.', offline: 'Works without internet.', manual: 'Type a landmark or address. It is only used in messages you copy.' },
     { id: 'manual-checkin', name: 'Offline check-in', icon: 'timer', cat: 'Manual', detail: 'Shows a check-in prompt you can preview with no connection.', offline: 'Runs on this device.', manual: 'Preview it below; no network is needed.' },
     { id: 'journey', name: 'Safe Journey', icon: 'route', cat: 'Everyday', detail: 'Plan a journey with a check-in and a welfare step.', offline: 'Preview the plan offline and copy the proposed message yourself.', manual: 'Copy a journey message and send it when you have signal.' },
@@ -257,7 +258,7 @@
   }
 
   function manualSheetContent() {
-    return `<p>Works without internet or GPS.</p><div class="sd-form-row"><label for="sd-manual-location">Where I am</label><input id="sd-manual-location" data-manual-location type="text" maxlength="80" placeholder="Landmark, road, or area" value="${esc(S.manualLocation)}"/></div><h3>Emergency numbers</h3><div class="sd-card" style="box-shadow:none;background:var(--surface-2)"><div class="sd-num-row"><span class="sd-num">999</span><span class="sd-num-copy"><b>Emergency</b><span>National emergency service</span></span><button type="button" class="sd-copy-btn" data-action="copy:999">Copy</button></div><div class="sd-num-row"><span class="sd-num">109</span><span class="sd-num-copy"><b>Violence against women and children</b><span>Support and referral</span></span><button type="button" class="sd-copy-btn" data-action="copy:109">Copy</button></div><div class="sd-num-row"><span class="sd-num">1098</span><span class="sd-num-copy"><b>Child helpline</b><span>Support for children</span></span><button type="button" class="sd-copy-btn" data-action="copy:1098">Copy</button></div></div><h3>Message Ma</h3><div class="sd-msg-preview"><small>READY TO PASTE</small>${esc(helpMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-primary-btn" data-action="copy:help">${icon('copy')}Copy help message</button><button type="button" class="sd-soft-btn" data-action="copy:welfare">${icon('copy')}Copy welfare check</button></div><p class="sd-footer-note">${icon('info')}Open your SMS app and paste. Shadow does not send it for you.</p>`;
+    return `<p>Works without internet or GPS.</p><div class="sd-form-row"><label for="sd-manual-location">Where I am</label><input id="sd-manual-location" data-manual-location type="text" maxlength="80" placeholder="Landmark, road, or area" value="${esc(S.manualLocation)}"/></div><h3>Emergency numbers</h3><div class="sd-card" style="box-shadow:none;background:var(--surface-2)"><div class="sd-num-row"><span class="sd-num">999</span><span class="sd-num-copy"><b>Emergency</b><span>National emergency service</span></span><button type="button" class="sd-copy-btn" data-action="copy:999">Copy</button></div><div class="sd-num-row"><span class="sd-num">109</span><span class="sd-num-copy"><b>Violence against women and children</b><span>Support and referral</span></span><button type="button" class="sd-copy-btn" data-action="copy:109">Copy</button></div><div class="sd-num-row"><span class="sd-num">1098</span><span class="sd-num-copy"><b>Child helpline</b><span>Support for children</span></span><button type="button" class="sd-copy-btn" data-action="copy:1098">Copy</button></div></div><h3>Message Ma</h3><div class="sd-msg-preview"><small>SMS PREVIEW</small>${esc(helpMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-primary-btn" data-action="preview-sms">${icon('message-square')}Send SMS</button><button type="button" class="sd-soft-btn" data-action="copy:welfare">${icon('copy')}Copy welfare check</button></div><p class="sd-footer-note">${icon('info')}SMS dispatch is simulated in this prototype.</p>`;
   }
 
   function protectionPreview(sheet) {
@@ -310,10 +311,13 @@
       const p = sheet.plan;
       html = sheetFrame(p.title, `<div class="sd-timeline"><div class="sd-tl-item done"><span class="sd-tl-dot"></span><b>Check in with you</b><span>Today · 9:05 PM</span></div><div class="sd-tl-item"><span class="sd-tl-dot"></span><b>Wait</b><span>Grace period</span></div><div class="sd-tl-item"><span class="sd-tl-dot"></span><b>${p.welfare ? 'Ask Ma' : 'Stay private'}</b><span>${p.welfare && p.share ? 'Review a draft with your written location' : p.welfare ? 'Review a draft without location' : 'No welfare draft'}</span></div></div><h3>Grace period</h3><div class="sd-choice-row">${[2, 5, 10].map(n => `<button type="button" class="sd-choice" data-action="wait:${n}" aria-pressed="${p.wait === n}">${n} min</button>`).join('')}</div><label class="sd-setting-row" style="padding-left:0;padding-right:0;margin-top:8px"><span class="sd-icon-disc">${icon('map-pin')}</span><span class="sd-setting-copy"><strong>Share last location</strong></span><span class="sd-switch"><input type="checkbox" data-setting="share" ${p.id === 'local' ? 'disabled' : ''} ${p.share ? 'checked' : ''} aria-label="Share last location"/><span></span></span></label><label class="sd-setting-row" style="padding-left:0;padding-right:0"><span class="sd-icon-disc">${icon('users')}</span><span class="sd-setting-copy"><strong>Ask Ma first</strong></span><span class="sd-switch"><input type="checkbox" data-setting="welfare" ${p.id === 'local' ? 'disabled' : ''} ${p.welfare ? 'checked' : ''} aria-label="Ask Ma first"/><span></span></span></label><div class="sd-sheet-actions"><button type="button" class="sd-primary-btn" data-action="start-plan">${icon('play')}Start plan</button><button type="button" class="sd-link-btn" data-action="close-sheet">Not now</button></div><p class="sd-footer-note">${icon('info')} AI confidence alone never triggers SOS.</p>`);
     } else if (sheet.type === 'sos') {
-      html = sheetFrame('Emergency', `<p>Use these manually if you cannot use the app.</p><div class="sd-card" style="box-shadow:none;background:var(--surface-2);margin-top:6px"><div class="sd-num-row"><span class="sd-num">999</span><span class="sd-num-copy"><b>Emergency</b></span><button type="button" class="sd-copy-btn" data-action="copy:999">Copy</button></div><div class="sd-num-row"><span class="sd-num">109</span><span class="sd-num-copy"><b>Violence against women and children</b></span><button type="button" class="sd-copy-btn" data-action="copy:109">Copy</button></div><div class="sd-num-row"><span class="sd-num">1098</span><span class="sd-num-copy"><b>Child helpline</b></span><button type="button" class="sd-copy-btn" data-action="copy:1098">Copy</button></div></div><div class="sd-msg-preview"><small>MESSAGE MA</small>${esc(helpMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-danger-btn" data-action="copy:help">${icon('copy')}Copy help message</button><button type="button" class="sd-soft-btn" data-action="manual">${icon('wifi-off')}Manual tools</button><button type="button" class="sd-link-btn" data-action="close-sheet">Stay with Shadow</button></div><p class="sd-footer-note">${icon('info')} Dial the number from your phone. Nothing is sent automatically.</p>`);
+      html = sheetFrame('Emergency', `<p>Use these manually if you cannot use the app.</p><div class="sd-card" style="box-shadow:none;background:var(--surface-2);margin-top:6px"><div class="sd-num-row"><span class="sd-num">999</span><span class="sd-num-copy"><b>Emergency</b></span><button type="button" class="sd-copy-btn" data-action="copy:999">Copy</button></div><div class="sd-num-row"><span class="sd-num">109</span><span class="sd-num-copy"><b>Violence against women and children</b></span><button type="button" class="sd-copy-btn" data-action="copy:109">Copy</button></div><div class="sd-num-row"><span class="sd-num">1098</span><span class="sd-num-copy"><b>Child helpline</b></span><button type="button" class="sd-copy-btn" data-action="copy:1098">Copy</button></div></div><div class="sd-msg-preview"><small>MESSAGE MA</small>${esc(helpMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-danger-btn" data-action="preview-sms">${icon('message-square')}Send SMS</button><button type="button" class="sd-soft-btn" data-action="manual">${icon('wifi-off')}Manual tools</button><button type="button" class="sd-link-btn" data-action="close-sheet">Stay with Shadow</button></div><p class="sd-footer-note">${icon('info')} Dial emergency numbers from your phone. SMS dispatch is simulated here.</p>`);
     } else if (sheet.type === 'share') {
       const who = sheet.who === 'ayesha' ? 'Ayesha' : 'Ma';
-      html = sheetFrame(`Message ${who}`, `<p>This is a welfare check, not live tracking.</p><div class="sd-msg-preview"><small>TO ${who.toUpperCase()}</small>${esc(welfareMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-primary-btn" data-action="copy:welfare">${icon('copy')}Copy message</button><button type="button" class="sd-soft-btn" data-action="manual">${icon('pencil')}Add my location</button><button type="button" class="sd-link-btn" data-action="close-sheet">Cancel</button></div><p class="sd-footer-note">${icon('info')} Paste it into your SMS app. Shadow does not send it.</p>`);
+      html = sheetFrame(`Message ${who}`, `<p>This is a welfare check, not live tracking.</p><div class="sd-msg-preview"><small>TO ${who.toUpperCase()}</small>${esc(welfareMessage())}</div><div class="sd-sheet-actions"><button type="button" class="sd-primary-btn" data-action="preview-sms">${icon('message-square')}Send SMS</button><button type="button" class="sd-soft-btn" data-action="manual">${icon('pencil')}Add my location</button><button type="button" class="sd-link-btn" data-action="close-sheet">Cancel</button></div><p class="sd-footer-note">${icon('info')} SMS dispatch is simulated in this prototype.</p>`);
+    } else if (sheet.type === 'offline-map') {
+      const back = sheet.fromRide ? btn('Back to Ride Safety', 'tool:ride', 'sd-soft-btn', 'arrow-left') : '';
+      html = sheetFrame('Offline Map', `<figure class="sd-map-figure"><figcaption>Sample campus route · Campus gate to Library</figcaption></figure><p>Illustrative map saved with this prototype.</p><div class="sd-sheet-actions">${back}${btn('Done', 'close-sheet', 'sd-primary-btn')}</div>`);
     } else if (sheet.type === 'manual') {
       html = sheetFrame('Manual tools', manualSheetContent());
     } else if (sheet.type === 'privacy') {
@@ -331,7 +335,10 @@
       else if (tool?.id === 'circle') primary = `<button type="button" class="sd-primary-btn" data-action="circle">${icon('users')}Open circle</button>`;
       else if (tool?.id === 'manual-numbers' || tool?.id === 'manual-message' || tool?.id === 'manual-place') primary = `<button type="button" class="sd-primary-btn" data-action="manual">${icon('wifi-off')}Open manual tools</button>`;
       else primary = `<button type="button" class="sd-primary-btn" data-action="ask-tool:${tool?.id}">${icon('sparkles')}Ask Shadow to set up</button>`;
-      html = sheetFrame(tool ? esc(tool.name) : 'Tool', `<div class="sd-sheet-actions" style="margin-top:2px">${primary}<button type="button" class="sd-soft-btn" data-action="manual">${icon('wifi-off')}Manual alternative</button><button type="button" class="sd-link-btn" data-action="details:tool:${tool?.id}">${icon('info')}Details</button></div>`);
+      const alternative = tool?.id === 'ride'
+        ? btn('View offline map', 'offline-map', 'sd-soft-btn', 'map')
+        : btn('Manual alternative', 'manual', 'sd-soft-btn', 'wifi-off');
+      html = sheetFrame(tool ? esc(tool.name) : 'Tool', `<div class="sd-sheet-actions" style="margin-top:2px">${primary}${alternative}<button type="button" class="sd-link-btn" data-action="details:tool:${tool?.id}">${icon('info')}Details</button></div>`);
     } else if (sheet.type === 'fake') {
       const f = S.fake;
       if (f.stage === 'ringing') {
@@ -343,6 +350,11 @@
       }
     }
     overlay.innerHTML = html;
+    const mapFigure = overlay.querySelector('.sd-map-figure');
+    if (mapFigure) {
+      offlineMapArt.hidden = false;
+      mapFigure.prepend(offlineMapArt);
+    }
     if (restoreFocus) overlay.querySelector('.sd-sheet')?.focus();
   }
 
@@ -433,13 +445,15 @@
     if (kind === 'ask') { answerQuick(value); return; }
     if (kind === 'theme') { S.theme = value; saveTheme(); render(); renderSheet(); refreshIcons(); return; }
     if (kind === 'cat') { S.toolCat = value; S.toolQuery = ''; render(); return; }
-    if (kind === 'tool') { openSheet({ type: 'tool', toolId: value }); return; }
+    if (kind === 'tool') {
+      openSheet(value === 'maps' ? { type: 'offline-map' } : { type: 'tool', toolId: value });
+      return;
+    }
     if (kind === 'plan') { openPlan(value); return; }
     if (kind === 'details') { openSheet({ type: 'details', key: value }); return; }
     if (kind === 'share') { openSheet({ type: 'share', who: value }); return; }
     if (kind === 'copy') {
-      if (value === 'help') copyText(helpMessage(), 'Help message copied');
-      else if (value === 'welfare') copyText(welfareMessage(), 'Welfare message copied');
+      if (value === 'welfare') copyText(welfareMessage(), 'Welfare message copied');
       else copyText(value, value + ' copied');
       return;
     }
@@ -454,6 +468,8 @@
     switch (el.dataset.action) {
       case 'back': S.screen = 'home'; render(); break;
       case 'sos': openSheet({ type: 'sos' }); break;
+      case 'offline-map': openSheet({ type: 'offline-map', fromRide: true }); break;
+      case 'preview-sms': toast('SMS preview only. No message sent.'); break;
       case 'simulate-protection': S.sheet.stage = 'result'; renderSheet(); refreshIcons(); break;
       case 'voice': openVoice(); break;
       case 'voice-again': openVoice(); break;
@@ -519,7 +535,7 @@
     if (event.target.matches('[data-manual-location]')) {
       S.manualLocation = event.target.value;
       const preview = overlay.querySelector('.sd-msg-preview');
-      if (preview) preview.innerHTML = '<small>READY TO PASTE</small>' + esc(helpMessage());
+      if (preview) preview.innerHTML = '<small>SMS PREVIEW</small>' + esc(helpMessage());
     }
   });
 
