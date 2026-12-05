@@ -2,7 +2,7 @@
 
 DU_deadpoets · Aethermind 2026 Round 1
 
-[Open the interactive prototype](https://nabilxhasan.github.io/ramisa-shadow-aethermind/)
+[Open the interactive prototype](https://nabilxhasan.github.io/ramisa-shadow-aethermind/?v=20261205-5)
 
 RAMISA Shadow is a personal safety concept for Bangladesh. Its safety tools include Shake-to-SOS, AI Threat Guard, journey plans, private check-ins, and manual emergency options. The planned Medical and Healthcare application is access to crisis care, aligned with SDG target 5.2.
 
@@ -26,7 +26,7 @@ To run locally, download or clone this repository and serve its root with any st
 
 - Static HTML, CSS and vanilla JavaScript. The prototype uses simulated shake and sound events, sample contacts, scripted responses and simulated check-ins. The browser may store display preferences locally.
 - The offline map is a bundled illustration. Manual tools prepare preview text locally and let you copy numbers and welfare drafts. Calls, SMS dispatch, live location, microphone access, accounts, backend services, databases, external APIs and AI inference are outside the prototype. Use fictional inputs while evaluating.
-- Individual tool sheets keep app-only setup and manual options disabled. Their details describe the intended app behavior.
+- Feature sheets keep app-only setup and manual fallback controls disabled. The dedicated Manual tools area is available directly from Home, Settings and related tiles in the Manual category.
 - The deployed page can continue its demo interactions if connectivity drops after loading. The local static files also run without internet access.
 - This repository contains the December 5 Shadow frontend handoff and its Round 1 adaptations. RAMISA is also the name of a separate earlier Android safety project. Its source, APK, service integrations and Git history are excluded from this entry.
 
