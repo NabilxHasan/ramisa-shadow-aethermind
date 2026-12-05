@@ -30,7 +30,7 @@ If shortlisted, build a narrow Bangla/English intent-to-plan flow, an on-device 
 
 - **Prototype** — HTML, CSS, JavaScript and the supplied Shadow design handoff. Icon SVGs are rendered by vendored [Lucide](https://lucide.dev/) v1.17.0, under the included [ISC and MIT notices](licenses/LUCIDE-LICENSE.txt). GitHub Pages serves the files.
 - **AI assistance** — OpenAI Codex assisted with frontend adaptation, verification, documentation, pitch deck development and pitch-video scripting and composition. Microsoft Edge neural text-to-speech provided synthetic pitch narration. The prototype uses scripted UI states and makes zero AI or other external API calls.
-- **Pitch production** — HyperFrames, GSAP and FFmpeg, with Playwright for interface capture and NumPy for audio production. The neural voice was `en-IN-NeerjaNeural` via `edge-tts`.
+- **Pitch production** — ReportLab for the PDF. HyperFrames, GSAP and FFmpeg for video, Playwright for interface capture, and NumPy for audio production. The neural voice was `en-IN-NeerjaNeural` via `edge-tts`.
 - **License** — This repository’s project code is available under the [MIT License](LICENSE). The bundled library retains its own notices.
 
 [Official Aethermind 2026 rulebook](https://media.aethermind.bracucc.org/Aethermind%202026%20Official%20Rulebook.pdf#page=8)
